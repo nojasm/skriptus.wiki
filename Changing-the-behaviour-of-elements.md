@@ -1,4 +1,4 @@
-The behaviour is described in `config/elements.json/`. The structure of that file is quite simple: It is an array in which every item is a type. Let's take a look at one of these items:
+The behaviour of an element is described in the `getElements()` function in `src/js/utils.js`. The structure of the returning object is quite simple: It is an array in which every item is a type. Let's take a look at one of these items:
 
 ```json
 {
@@ -8,7 +8,7 @@ The behaviour is described in `config/elements.json/`. The structure of that fil
 	"nextElement": "character"
 }
 ```
-
+## Structure
 ### Name
 The name is used for identifying this type. Because of this, there should be only one type with this name, otherwise the other elements with the same name will not work correctly.
 
@@ -20,3 +20,6 @@ This is the class used by CSS and added to every element when rendering the skri
 
 ### nextElement
 The type (`name`) of the new element to insert when pressing enter at the end of an element. For example, after writing a `scene`, it will automatically insert a `character` and after that a `dialogue`, etc.
+
+## Important note
+However, I do not recommend editing these by yourself, but rather opening an issue for a feature request, because if you work with your newly-added element and want to share your skript with other editors, their elements would have to be changed manually too.
